@@ -1,0 +1,212 @@
+@import "./theme.css";
+
+.assistant-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assistant-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 560px;
+}
+
+.assistant-threads-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.assistant-threads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 460px;
+}
+
+.assistant-thread-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--inner);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.assistant-thread-item:hover {
+  border-color: var(--accent-border);
+}
+
+.assistant-thread-item.is-active {
+  background: var(--pill);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.assistant-thread-title {
+  font: 500 13px/1.3 var(--font-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assistant-thread-del {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.assistant-thread-del:hover {
+  color: var(--rose);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.assistant-chat-panel {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.assistant-chat-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.assistant-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assistant-prompt-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text-2);
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+}
+
+.assistant-prompt-chip:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.assistant-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 30px 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--inner);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  color: var(--text);
+  font: 500 12.5px var(--font-body);
+  outline: none;
+}
+
+:root[data-theme="dark"] .assistant-select {
+  color-scheme: dark;
+}
+
+.assistant-messages {
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
+  max-height: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assistant-bubble {
+  max-width: 82%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  font: 400 13.5px/1.55 var(--font-body);
+  white-space: pre-wrap;
+}
+
+.assistant-bubble.is-user {
+  align-self: flex-end;
+  background: var(--grad);
+  color: var(--on-accent);
+  border-bottom-right-radius: 4px;
+}
+
+.assistant-bubble.is-assistant {
+  align-self: flex-start;
+  background: var(--inner);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+
+.assistant-sources {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font: 500 11px var(--font-mono);
+  color: var(--accent-text);
+}
+
+.assistant-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+.assistant-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  font: 400 13.5px var(--font-body);
+  outline: none;
+}
+
+.assistant-input:focus {
+  border-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .assistant-shell {
+    grid-template-columns: 1fr;
+  }
+  .assistant-threads-list {
+    max-height: 180px;
+  }
+}

@@ -1,0 +1,78 @@
+@import "./theme.css";
+
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(5, 11, 24, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 16px 16px;
+}
+
+.cmd-panel {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 400 14px var(--font-body);
+  outline: none;
+}
+
+.cmd-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: 500 13px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cmd-item:hover {
+  background: var(--pill);
+  color: var(--accent-text);
+}
+
+.cmd-kbd {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--inner);
+  border: 1px solid var(--border);
+  font: 600 11px var(--font-mono);
+  color: var(--text-2);
+}

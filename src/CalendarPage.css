@@ -1,0 +1,238 @@
+@import "./theme.css";
+
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-view-tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.calendar-view-tab {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-2);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+
+.calendar-view-tab.is-active {
+  background: var(--pill);
+  color: var(--accent-text);
+}
+
+.calendar-month-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.calendar-month-label {
+  min-width: 150px;
+  text-align: center;
+  font: 700 15px var(--font-display);
+  color: var(--text);
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.calendar-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font: 600 11px var(--font-mono);
+  color: var(--text-2);
+  text-transform: uppercase;
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-day-cell {
+  min-height: 74px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.calendar-day-cell:hover {
+  border-color: var(--accent-border);
+}
+
+.calendar-day-cell.is-selected {
+  border-color: var(--accent);
+  background: var(--pill);
+}
+
+.calendar-day-cell.is-today .calendar-day-num {
+  background: var(--grad);
+  color: var(--on-accent);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.calendar-day-num {
+  font: 600 12px var(--font-mono);
+}
+
+.calendar-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.calendar-dot-class {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+
+.calendar-dot-due {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.calendar-agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.calendar-agenda-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--inner);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+
+.calendar-agenda-item.is-class {
+  border-left-color: var(--emerald);
+}
+
+.calendar-agenda-item.is-due {
+  border-left-color: var(--amber);
+}
+
+.weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.weekly-day-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weekly-day-card h3 {
+  margin: 0;
+  font: 700 14px var(--font-display);
+  color: var(--text);
+}
+
+.weekly-slot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--inner);
+  border: 1px solid var(--border);
+}
+
+.calendar-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar-modal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 600 12.5px var(--font-body);
+  color: var(--text-2);
+}
+
+.calendar-modal-form input,
+.calendar-modal-form select {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  font: 400 13.5px var(--font-body);
+  outline: none;
+}
+
+[data-theme="dark"] .calendar-modal-form input,
+[data-theme="dark"] .calendar-modal-form select {
+  color-scheme: dark;
+}
+
+@media (max-width: 960px) {
+  .calendar-layout {
+    grid-template-columns: 1fr;
+  }
+}

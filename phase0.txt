@@ -1,0 +1,601 @@
+﻿=== package.json ===
+{
+  "name": "study-project",
+  "private": true,
+  "version": "0.0.0",
+  "homepage": "https://victorarsene483-max.github.io/curly-tribble",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "dependencies": {
+    "express-rate-limit": "^8.7.5",
+    "lucide-react": "^1.49.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "eslint": "^10.9.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.4",
+    "gh-pages": "^6.3.0",
+    "globals": "^17.11.0",
+    "vite": "^8.2.2"
+  }
+}
+
+=== index.html ===
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>ðŸ§ âœ¨</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+  rel="stylesheet"
+/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <meta name="description" content="EduMate â€” track your units, assignments, schedule, and study time in one dashboard." />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>EduMate â€” Student Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+=== src/main.jsx ===
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import "./theme.css";
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+=== src/App.jsx ===
+import { DashboardProvider } from "./DashboardContext.jsx";
+import { useState, useEffect } from "react";
+import OverviewStats from "./OverviewStats.jsx";
+import Sidebar from "./Sidebar.jsx";
+import TopBar from "./TopBar.jsx";
+import MyUnits from "./MyUnits.jsx";
+import UpcomingDeadlines from "./UpcomingDeadlines.jsx";
+import StudyTime from "./Studytime.jsx";
+import TodaysSchedule from "./TodaysSchedule.jsx";
+import TasksDueSoon from "./TasksDueSoon.jsx";
+import Documents from "./documents.jsx";
+import "./App.css";
+import AIAssistant from "./AIAssistant.jsx";
+import Login from "./Login.jsx";
+import { apiFetch, getToken, clearToken } from "./api.js";
+function App(){
+const[user,setUser] =useState(null);
+const[page,setPage] = useState("Dashboard");
+const[checkingSession,setCheckingSession] = useState(Boolean(getToken()));
+
+useEffect(() => {
+    if (!getToken()) return;
+    apiFetch("/api/auth/me")
+      .then(setUser)
+      .catch(() => clearToken())
+      .finally(() => setCheckingSession(false));
+  }, []);
+
+  function handleLogout() {
+    clearToken();
+    localStorage.removeItem("edumate_assignments");
+    localStorage.removeItem("edumate_units");
+    setPage("Dashboard");
+    setUser(null);
+  }
+  if(checkingSession){
+        return <p style={{ padding: 24, color: "#6c5ce7" }}>Loadingâ€¦</p>;
+  }
+  if(!user){
+    return <Login onLogin={setUser}/>
+  }
+  return(
+    <DashboardProvider>
+      <div className="app-layout">
+        <Sidebar user={user} onLogout={handleLogout} activeItem={page} onNavigate={setPage} />
+        <div className="app-main">
+          <TopBar user={user} />
+          {page === "Documents" ? (
+            <Documents />
+          ) : (
+            <>
+              <div className="dashboard-body">
+                <div className="main-column">
+                  <OverviewStats />
+                  <div className="units-deadlines-grid">
+                    <MyUnits />
+                    <UpcomingDeadlines />
+                  </div>
+                  <StudyTime />
+                </div>
+                <div className="right-column">
+                  <TodaysSchedule />
+                  <AIAssistant userName={user.name} />
+                </div>
+              </div>
+              <TasksDueSoon />
+            </>
+          )}
+        </div>
+      </div>
+    </DashboardProvider> 
+  );
+}
+export default App;
+=== src/App.css ===
+@import "./theme.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+#root {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 24px;
+  min-width: 0;
+}
+
+.dashboard-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.units-deadlines-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+
+.units-deadlines-grid > * {
+  min-width: 0;
+}
+
+.right-column {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Reusable Skeleton Shimmer & Orbit Loader */
+.skeleton-box {
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    var(--card) 25%,
+    var(--inner) 50%,
+    var(--card) 75%
+  );
+  background-size: 200% 100%;
+  animation: edumateShimmer 1.4s infinite linear;
+}
+
+.orbit-loader {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--pill);
+  border-top-color: var(--accent);
+  animation: edumateSpin 0.85s linear infinite;
+}
+
+@keyframes edumateShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes edumateSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-body { flex-direction: column; }
+  .right-column { width: 100%; }
+  .units-deadlines-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 16px;
+    padding-top: calc(72px + env(safe-area-inset-top, 0px));
+    gap: 16px;
+  }
+  .dashboard-body { gap: 16px; }
+  .main-column,
+  .right-column { gap: 16px; }
+}
+
+@media (max-width: 380px) {
+  .app-main {
+    padding: 12px;
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+  }
+}
+=== src/theme.css ===
+:root,
+[data-theme="light"] {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --bg: #f0f6ff;
+  --nav: #ffffff;
+  --card: #ffffff;
+  --inner: #e8f1ff;
+  --border: #dbe7fa;
+  --text: #0f172a;
+  --text-2: #64748b;
+
+  --accent: #2563eb;
+  --accent-2: #06b6d4;
+  --accent-text: #1d4ed8;
+  --on-accent: #ffffff;
+  --grad: linear-gradient(135deg, #2563eb, #06b6d4);
+  --pill: rgba(37, 99, 235, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.45);
+  --glow: rgba(37, 99, 235, 0.28);
+
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --sky: #0284c7;
+  --rose: #ef4444;
+}
+
+[data-theme="dark"] {
+  --bg: #050b18;
+  --nav: #081124;
+  --card: #0d1830;
+  --inner: #122140;
+  --border: #1c315e;
+  --text: #f8fafc;
+  --text-2: #94a3b8;
+
+  --accent: #3b82f6;
+  --accent-2: #00d2ff;
+  --accent-text: #38bdf8;
+  --on-accent: #ffffff;
+  --grad: linear-gradient(135deg, #3b82f6, #00d2ff);
+  --pill: rgba(59, 130, 246, 0.18);
+  --accent-border: rgba(56, 189, 248, 0.42);
+  --glow: rgba(0, 210, 255, 0.28);
+
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --sky: #38bdf8;
+  --rose: #fb7185;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+=== src/index.css ===
+:root {
+  --bg-page: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-hover: #f9fafb;
+  --bg-tint-purple: #f5f4fd;
+  --border-color: #f1f1f4;
+  --border-strong: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-tertiary: #6b7280;
+  --text-faint: #9ca3af;
+  --accent-purple: #6c5ce7;
+  --accent-purple-hover: #5a4bd4;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #0f0f14;
+  --bg-card: #1a1a22;
+  --bg-hover: #24242e;
+  --bg-tint-purple: #24202f;
+  --border-color: #2a2a35;
+  --border-strong: #3f3f4a;
+  --text-primary: #f3f4f6;
+  --text-secondary: #d4d4d8;
+  --text-tertiary: #a1a1aa;
+  --text-faint: #71717a;
+  --accent-purple: #8b7cf6;
+  --accent-purple-hover: #a394ff;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+=== src/api.js ===
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const TOKEN_KEY = "token";
+
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setToken(token) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  else localStorage.removeItem(TOKEN_KEY);
+}
+
+export function clearToken() {
+  localStorage.removeItem(TOKEN_KEY);
+}
+
+export async function apiFetch(path, options = {}) {
+  const token = getToken();
+
+  const res = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  });
+
+  const data = await res.json().catch(() => null);
+
+  if (!res.ok) {
+    throw new Error(data?.message || data?.error || `Request failed: ${res.status}`);
+  }
+  return data;
+}
+
+export default apiFetch;
+=== src/UseTheme.js ===
+import { useState, useEffect, useCallback } from "react";
+
+const STORAGE_KEY = "edumate-theme";
+
+// Dark is the default. A saved choice always wins.
+function getInitialTheme() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  return stored === "light" || stored === "dark" ? stored : "dark";
+}
+
+export function useTheme() {
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(STORAGE_KEY, theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }, []);
+
+  return { theme, toggleTheme };
+}
+=== src/DashboardContext.jsx ===
+import { createContext, useContext, useState, useEffect } from "react";
+import { apiFetch } from "./api.js";
+
+const DashboardContext = createContext(null);
+
+async function fetchAll() {
+  const [units, assignments, timetable] = await Promise.all([
+    apiFetch("/api/units"),
+    apiFetch("/api/assignments"),
+    apiFetch("/api/timetable"),
+  ]);
+  return { units, assignments, timetable };
+}
+
+export function DashboardProvider({ children }) {
+  const [units, setUnits] = useState([]);
+  const [assignments, setAssignments] = useState([]);
+  const [timetable, setTimetable] = useState([]);
+  const [unitsLoading, setUnitsLoading] = useState(true);
+  const [unitsError, setUnitsError] = useState("");
+
+  
+  useEffect(() => {
+    let cancelled = false;
+    fetchAll()
+      .then((data) => {
+        if (cancelled) return;
+        setUnits(data.units);
+        setAssignments(data.assignments);
+        setTimetable(data.timetable);
+      })
+      .catch((err) => {
+        if (!cancelled) setUnitsError(err.message || "Could not load your data.");
+      })
+      .finally(() => {
+        if (!cancelled) setUnitsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function refresh() {
+    const data = await fetchAll();
+    setUnits(data.units);
+    setAssignments(data.assignments);
+    setTimetable(data.timetable);
+  }
+
+ 
+  async function addUnit({ code, name, lecturer = "", semesterId = null }) {
+    const created = await apiFetch("/api/units", {
+      method: "POST",
+      body: JSON.stringify({ code, name, lecturer, semesterId }),
+    });
+    await refresh();
+    return created;
+  }
+
+  async function updateUnit(id, updates) {
+    const updated = await apiFetch(`/api/units/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(updates),
+    });
+    await refresh();
+    return updated;
+  }
+
+  async function deleteUnit(id) {
+    await apiFetch(`/api/units/${id}`, { method: "DELETE" });
+    await refresh();
+  }
+
+  async function addAssignment({ title, type, unitId, dueDate }) {
+    const created = await apiFetch("/api/assignments", {
+      method: "POST",
+      body: JSON.stringify({ title, type, unitId, dueDate }),
+    });
+    await refresh();
+    return created;
+  }
+
+  async function updateAssignment(id, updates) {
+    const updated = await apiFetch(`/api/assignments/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(updates),
+    });
+    await refresh();
+    return updated;
+  }
+
+  async function deleteAssignment(id) {
+    await apiFetch(`/api/assignments/${id}`, { method: "DELETE" });
+    await refresh();
+  }
+
+  async function toggleAssignmentComplete(id) {
+    const target = assignments.find((a) => a.id === id);
+    if (!target) return;
+    await updateAssignment(id, { completed: !target.completed });
+  }
+
+  async function addTimetableEntry({ unitId, dayOfWeek, startTime, endTime, location = "" }) {
+    const created = await apiFetch("/api/timetable", {
+      method: "POST",
+      body: JSON.stringify({ unitId, dayOfWeek, startTime, endTime, location }),
+    });
+    await refresh();
+    return created;
+  }
+
+  async function updateTimetableEntry(id, updates) {
+    const updated = await apiFetch(`/api/timetable/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(updates),
+    });
+    await refresh();
+    return updated;
+  }
+
+  async function deleteTimetableEntry(id) {
+    await apiFetch(`/api/timetable/${id}`, { method: "DELETE" });
+    await refresh();
+  }
+
+  return (
+    <DashboardContext.Provider
+      value={{
+        units,
+        unitsLoading,
+        unitsError,
+        assignments,
+        timetable,
+        addUnit,
+        updateUnit,
+        deleteUnit,
+        addAssignment,
+        updateAssignment,
+        deleteAssignment,
+        toggleAssignmentComplete,
+        addTimetableEntry,
+        updateTimetableEntry,
+        deleteTimetableEntry,
+        refresh,
+      }}
+    >
+      {children}
+    </DashboardContext.Provider>
+  );
+}
+
+export function useDashboard() {
+  const ctx = useContext(DashboardContext);
+  if (!ctx) {
+    throw new Error("useDashboard must be used inside a DashboardProvider");
+  }
+  return ctx;
+}

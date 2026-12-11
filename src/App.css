@@ -1,0 +1,163 @@
+@import "./theme.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+#root {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 13px var(--font-body);
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  left: 16px;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 24px;
+  min-width: 0;
+}
+
+.app-session-loader {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+  color: var(--text-2);
+  font: 500 14px var(--font-body);
+}
+
+.dashboard-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.units-deadlines-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+
+.units-deadlines-grid > * {
+  min-width: 0;
+}
+
+.right-column {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Reusable Skeleton Shimmer & Orbit Loader */
+.skeleton-box {
+  border-radius: 16px;
+  background: linear-gradient(
+    90deg,
+    var(--card) 25%,
+    var(--inner) 50%,
+    var(--card) 75%
+  );
+  background-size: 200% 100%;
+  animation: edumateShimmer 1.4s infinite linear;
+}
+
+.orbit-loader {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--pill);
+  border-top-color: var(--accent);
+  animation: edumateSpin 0.85s linear infinite;
+}
+
+@keyframes edumateShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes edumateSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-body { flex-direction: column; }
+  .right-column { width: 100%; }
+  .units-deadlines-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 16px;
+    padding-top: calc(72px + env(safe-area-inset-top, 0px));
+    gap: 16px;
+  }
+  .dashboard-body { gap: 16px; }
+  .main-column,
+  .right-column { gap: 16px; }
+}
+
+@media (max-width: 380px) {
+  .app-main {
+    padding: 12px;
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+  }
+}

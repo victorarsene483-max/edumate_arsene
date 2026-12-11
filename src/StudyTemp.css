@@ -1,0 +1,297 @@
+@import "./theme.css";
+
+.study-time-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  color: var(--text);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  animation: studyFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.study-time-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.study-time-header h3 {
+  margin: 0;
+  font: 700 16px/1.2 var(--font-display);
+  color: var(--text);
+}
+
+.period-wrapper {
+  position: relative;
+}
+
+.period-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  border-radius: 10px;
+  font: 600 12.5px var(--font-body);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.period-selector:hover {
+  border-color: var(--accent-border);
+  background: var(--pill);
+}
+
+.period-chevron {
+  color: var(--text-2);
+  transition: transform 0.2s ease;
+}
+
+.period-chevron.open {
+  transform: rotate(180deg);
+}
+
+.period-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 145px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(5, 11, 24, 0.4);
+  z-index: 20;
+  animation: studyFadeUp 0.16s ease;
+}
+
+.period-option {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font: 500 12.5px var(--font-body);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.period-option:hover,
+.period-option.active {
+  background: var(--pill);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.study-time-total {
+  margin: 10px 0 0;
+  font: 800 30px/1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.study-time-label {
+  margin: 4px 0 16px;
+  font: 500 12.5px var(--font-body);
+  color: var(--text-2);
+}
+
+/* Timer control bar */
+.study-timer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--inner);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.study-timer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.study-timer-clock-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.study-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+  animation: studyLivePulse 1.4s infinite ease-in-out;
+}
+
+.study-timer-clock {
+  font: 700 18px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.study-timer-unit {
+  font: 600 12px var(--font-mono);
+  color: var(--accent-text);
+}
+
+.study-timer-select {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font: 500 13px var(--font-body);
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.study-timer-select:focus {
+  border-color: var(--accent);
+}
+
+.study-timer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  font: 600 13px var(--font-body);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.study-timer-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.study-timer-btn.start {
+  background: var(--grad);
+  box-shadow: 0 6px 18px -4px var(--glow);
+}
+
+.study-timer-btn.stop {
+  background: var(--rose);
+  box-shadow: 0 6px 18px -4px rgba(239, 68, 68, 0.35);
+}
+
+.study-timer-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.study-timer-error {
+  margin: 0 0 10px;
+  font: 500 12.5px var(--font-body);
+  color: var(--rose);
+}
+
+/* Weekly bar chart */
+.study-chart {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.study-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  font: 500 11px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  text-align: right;
+}
+
+.study-chart-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.study-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.study-bar-track {
+  width: 100%;
+  max-width: 32px;
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+}
+
+.study-bar-fill {
+  width: 100%;
+  min-height: 4px;
+  background: var(--grad);
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 4px 14px -4px var(--glow);
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+}
+
+.study-bar-fill:hover {
+  filter: brightness(1.15);
+}
+
+.study-bar-label {
+  font: 500 11.5px var(--font-mono);
+  color: var(--text-2);
+}
+
+.study-details-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: 600 13px var(--font-body);
+  color: var(--accent-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.study-details-link:hover {
+  text-decoration: underline;
+}
+
+@keyframes studyFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes studyLivePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.55; }
+}

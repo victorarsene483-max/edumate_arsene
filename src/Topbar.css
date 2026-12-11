@@ -1,0 +1,205 @@
+@import "./theme.css";
+
+.topbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--pill), var(--card) 62%);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  animation: topbarEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.topbar-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.topbar-glow::after {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--pill);
+  filter: blur(42px);
+}
+
+.topbar-greeting-block {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar-greeting {
+  margin: 0;
+  font: 800 clamp(20px, 2.5vw, 26px)/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.topbar-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: topbarWave 2s ease-in-out 0.35s 2;
+}
+
+.topbar-description {
+  margin: 5px 0 0;
+  font: 400 13.5px/1.4 var(--font-body);
+  color: var(--text-2);
+}
+
+.topbar-date {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.topbar-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-semester-wrapper {
+  position: relative;
+}
+
+.topbar-semester-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--inner);
+  color: var(--text);
+  font: 600 13px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.topbar-semester-selector:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 6px 16px -6px var(--glow);
+}
+
+.topbar-semester-selector:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.topbar-cal-icon {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.topbar-chevron {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--text-2);
+}
+
+.topbar-chevron.open {
+  transform: rotate(180deg);
+}
+
+.topbar-semester-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 16px 38px -8px rgba(5, 11, 24, 0.42);
+  animation: topbarMenuPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.topbar-semester-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: 500 13px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.topbar-semester-option:hover,
+.topbar-semester-option.selected {
+  background: var(--pill);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.topbar-semester-option svg {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 16px 16px 16px 68px;
+  }
+  .topbar-description {
+    display: none;
+  }
+}
+
+@keyframes topbarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes topbarMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes topbarWave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(16deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(14deg); }
+  80% { transform: rotate(-4deg); }
+}

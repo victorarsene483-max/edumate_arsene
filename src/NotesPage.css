@@ -1,0 +1,124 @@
+@import "./theme.css";
+
+.notes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.notes-shell {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 540px;
+}
+
+.notes-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.notes-search,
+.notes-select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  font: 400 13px var(--font-body);
+  outline: none;
+}
+
+:root[data-theme="dark"] .notes-select {
+  color-scheme: dark;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 410px;
+}
+
+.notes-list-item {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.notes-list-item.is-active {
+  background: var(--pill);
+  border-color: var(--accent-border);
+}
+
+.notes-editor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.notes-editor-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notes-title-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  font: 700 16px var(--font-display);
+  outline: none;
+}
+
+.notes-textarea {
+  flex: 1;
+  min-height: 360px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--inner);
+  color: var(--text);
+  font: 400 14px/1.6 var(--font-body);
+  resize: vertical;
+  outline: none;
+}
+
+.notes-textarea:focus,
+.notes-title-input:focus {
+  border-color: var(--accent);
+}
+
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  font: 500 12px var(--font-mono);
+  color: var(--text-2);
+}
+
+@media (max-width: 900px) {
+  .notes-shell {
+    grid-template-columns: 1fr;
+  }
+}

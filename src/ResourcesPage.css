@@ -1,0 +1,84 @@
+@import "./theme.css";
+
+.resources-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.resources-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resources-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resources-pill {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-2);
+  font: 600 12.5px var(--font-body);
+  cursor: pointer;
+}
+
+.resources-pill.is-active {
+  background: var(--pill);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.resource-card:hover {
+  border-color: var(--accent-border);
+}
+
+.resource-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.resource-unit-badge {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--pill);
+  color: var(--accent-text);
+  font: 700 11px var(--font-mono);
+}
+
+.resource-link-url {
+  font: 500 12px var(--font-mono);
+  color: var(--accent-text);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.resource-link-url:hover {
+  text-decoration: underline;
+}

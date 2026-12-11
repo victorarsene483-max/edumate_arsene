@@ -1,0 +1,164 @@
+.bell-wrap {
+  --b-bg: var(--card);
+  --b-text: var(--text);
+  --b-line: var(--border);
+  --b-soft: var(--pill);
+  --b-accent: var(--accent-text);
+  position: relative;
+  z-index: 300;
+}
+
+/* ---------- Bell button ---------- */
+.bell-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--b-soft);
+  color: var(--b-text);
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.bell-btn:hover { background: rgba(16, 185, 129, 0.24); box-shadow: 0 0 0 4px var(--glow); }
+
+.bell-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: #DC2626;
+  color: #fff;
+  font: 700 11px/18px var(--font-mono);
+  text-align: center;
+}
+
+/* ---------- Panel ---------- */
+.bell-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(360px, 90vw);
+  max-height: 460px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--b-line);
+  border-radius: 16px;
+  background: var(--b-bg);
+  color: var(--b-text);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+.bell-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--b-line);
+  font: 700 15px var(--font-display);
+}
+.bell-link {
+  border: 0;
+  background: none;
+  color: var(--b-accent);
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+}
+.bell-link:hover { text-decoration: underline; }
+.bell-empty { margin: 0; padding: 28px 24px; font-size: 13px; text-align: center; color: var(--text-2); }
+
+/* ---------- List ---------- */
+.bell-list { margin: 0; padding: 0; list-style: none; overflow-y: auto; scrollbar-width: thin; }
+.bell-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--b-line);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.bell-item:hover { background: var(--b-soft); }
+.bell-item:last-child { border-bottom: 0; }
+.bell-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.bell-item.unread .bell-dot { background: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+.bell-text { flex: 1; min-width: 0; }
+.bell-title { font-size: 13px; font-weight: 600; }
+.bell-item:not(.unread) .bell-title { font-weight: 500; color: var(--text-2); }
+.bell-body { margin-top: 2px; font-size: 12.5px; color: var(--text-2); }
+.bell-meta { margin-top: 4px; font-size: 11px; color: var(--text-2); }
+.bell-remove {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.bell-remove:hover { color: var(--b-text); background: var(--b-soft); }
+
+/* ---------- Footer: add from WhatsApp ---------- */
+.bell-footer { border-top: 1px solid var(--b-line); padding: 10px 12px; }
+
+.bell-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px dashed var(--accent-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--b-accent);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+.bell-add:hover { background: var(--b-soft); }
+
+.bell-paste { display: flex; flex-direction: column; gap: 8px; }
+.bell-paste textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--b-line);
+  border-radius: 10px;
+  background: var(--inner);
+  color: var(--b-text);
+  font: 400 13px var(--font-body);
+  resize: vertical;
+}
+.bell-paste textarea::placeholder { color: var(--text-2); }
+.bell-paste textarea:focus { outline: none; border-color: var(--accent); }
+.bell-paste-error { color: #EF4444; font-size: 12px; }
+.bell-paste-actions { display: flex; align-items: center; justify-content: space-between; }
+.bell-paste-submit {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--grad);
+  color: var(--on-accent);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+.bell-paste-submit:hover:not(:disabled) { box-shadow: 0 6px 18px var(--glow); }
+.bell-paste-submit:disabled { opacity: 0.5; cursor: not-allowed; }

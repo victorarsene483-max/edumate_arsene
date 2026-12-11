@@ -1,0 +1,169 @@
+@import "./theme.css";
+
+.tasks-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  color: var(--text);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  animation: tasksFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tasks-header h3 {
+  margin: 0;
+  font: 700 16px/1.2 var(--font-display);
+  color: var(--text);
+}
+
+.tasks-view-all {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: 600 13px var(--font-body);
+  color: var(--accent-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tasks-view-all:hover {
+  text-decoration: underline;
+}
+
+.tasks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--inner);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.task-tile:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.task-checkbox {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.task-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+
+.task-icon-box.theme-purple  { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
+.task-icon-box.theme-green   { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
+.task-icon-box.theme-orange  { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+.task-icon-box.theme-blue    { background: rgba(59, 130, 246, 0.16); color: var(--accent-text); }
+.task-icon-box.theme-red     { background: rgba(239, 68, 68, 0.16); color: var(--rose); }
+.task-icon-box.theme-pink    { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
+.task-icon-box.theme-teal    { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
+.task-icon-box.theme-indigo  { background: rgba(99, 102, 241, 0.16); color: #818cf8; }
+.task-icon-box.theme-neutral { background: var(--pill); color: var(--accent-text); }
+
+.task-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.task-title {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  font: 600 13.5px/1.3 var(--font-body);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-days {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font: 700 11px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.task-days.theme-red    { background: rgba(239, 68, 68, 0.14); color: var(--rose); }
+.task-days.theme-orange { background: rgba(245, 158, 11, 0.14); color: var(--amber); }
+.task-days.theme-green  { background: rgba(16, 185, 129, 0.14); color: var(--emerald); }
+.task-days.theme-blue   { background: var(--pill); color: var(--accent-text); }
+
+.task-unit {
+  margin: 3px 0 0;
+  font: 500 12px var(--font-mono);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.add-task-tile {
+  background: transparent;
+  border: 1px dashed var(--border);
+  text-align: left;
+  font: inherit;
+}
+
+.add-task-tile:hover {
+  background: var(--pill);
+  border-color: var(--accent-border);
+}
+
+@media (max-width: 560px) {
+  .tasks-card {
+    padding: 16px;
+  }
+
+  .task-tile {
+    padding: 12px;
+  }
+
+  .task-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@keyframes tasksFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
