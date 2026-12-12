@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS semesters(
   name VARCHAR(100) NOT NULL,
   start_date DATE,
   end_date DATE,
-  created_at TIMESTAMPTZ NOT NULL DEFULT now(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT semesters_dates_check
     CHECK (start_date IS NULL OR end_date IS NULL OR end_date >= start_date),
   CONSTRAINT semesters_user_name_unique UNIQUE (user_id, name)
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS semesters(
 
 CREATE TABLE IF NOT EXISTS units(
   id SERIAL PRIMARY KEY,
-  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASACDE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   semester_id INTEGER REFERENCES semesters(id) ON DELETE SET NULL,
   code VARCHAR(30) NOT NULL,
   name VARCHAR(30) NOT NULL,
@@ -109,7 +109,7 @@ GRANT USAGE, SELECT ON SEQUENCE conversations_id_seq, messages_id_seq TO edumate
 CREATE TABLE documents(
   id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  unit_id INTEGER NOT NULL REFRENCES units(id) ON DELETE CASCADE,
+  unit_id INTEGER NOT NULL REFERENCES units(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
   original_name TEXT NOT NULL,
   stored_name TEXT NOT NULL,
