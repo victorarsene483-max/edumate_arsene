@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   Box,
   Database,
@@ -58,11 +59,7 @@ function MyUnits({ onViewAll }) {
     <div className="my-units-card">
       <div className="my-units-header">
         <h3>My Units</h3>
-        <button
-          type="button"
-          className="view-all-link"
-          onClick={onViewAll}
-        >
+        <button type="button" className="view-all-link" onClick={onViewAll}>
           View all
         </button>
       </div>
@@ -121,58 +118,60 @@ function MyUnits({ onViewAll }) {
         Add Unit
       </button>
 
-      {isModalOpen && (
-        <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>Add Unit</h3>
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setIsModalOpen(false)}
-                aria-label="Close modal"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <form onSubmit={handleSubmit}>
-              <label>
-                Unit code
-                <input
-                  type="text"
-                  placeholder="e.g. COSC 401"
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  autoFocus
-                  required
-                />
-              </label>
-              <label>
-                Unit name
-                <input
-                  type="text"
-                  placeholder="e.g. Distributed Systems"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-              </label>
-              <div className="modal-actions">
+      {isModalOpen &&
+        createPortal(
+          <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h3>Add Unit</h3>
                 <button
                   type="button"
-                  className="modal-cancel-btn"
+                  className="modal-close-btn"
                   onClick={() => setIsModalOpen(false)}
+                  aria-label="Close modal"
                 >
-                  Cancel
-                </button>
-                <button type="submit" className="modal-submit-btn">
-                  Add Unit
+                  <X size={18} />
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+              <form onSubmit={handleSubmit}>
+                <label>
+                  Unit code
+                  <input
+                    type="text"
+                    placeholder="e.g. COSC 401"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    autoFocus
+                    required
+                  />
+                </label>
+                <label>
+                  Unit name
+                  <input
+                    type="text"
+                    placeholder="e.g. Distributed Systems"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
+                </label>
+                <div className="modal-actions">
+                  <button
+                    type="button"
+                    className="modal-cancel-btn"
+                    onClick={() => setIsModalOpen(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" className="modal-submit-btn">
+                    Add Unit
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
