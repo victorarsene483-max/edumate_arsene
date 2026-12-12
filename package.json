@@ -14,7 +14,9 @@
   },
   "dependencies": {
     "express-rate-limit": "^8.7.5",
+    "gh": "^2.8.9",
     "lucide-react": "^1.49.0",
+    "pages": "^0.0.16",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
