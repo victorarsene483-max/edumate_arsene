@@ -3,6 +3,8 @@ import { searchChunks } from "../services/documentSearch.js";
 
 const maxLength = 4000;
 const historyLimit = 20;
+const docsLimit = 12000;
+const requestTimeoutMs = 25000;
 const systemPrompt =
   'You are EduMate, a friendly study assistant for university students. You answer questions, explain ' +
   'concepts step by step, summarise notes and documents, write and explain code, create practice questions ' +
@@ -32,7 +34,7 @@ function callGemini(model, history, system) {
         'Content-Type': 'application/json',
         'x-goog-api-key': process.env.GEMINI_API_KEY,
       },
-      signal: AbortSignal.timeout(45000),
+      signal: AbortSignal.timeout(requestTimeoutMs),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: history.map((m) => ({
@@ -69,10 +71,23 @@ async function askGemini(history, context = '', voice = false, docs = '') {
   const fallback = process.env.GEMINI_FALLBACK_MODEL;
   const models = fallback ? [primary, fallback, fallback] : [primary, primary, primary];
 
-  let lastStatus;
-  for (let i = 0; i < models.length; i++) {
-    if (i > 0) await sleep(1000 * i);
-    const res = await callGemini(models[i], history, system);
+  let lastStatus = 0;
+  let attempt = 0;
+  let i = 0;
+
+  while (i < models.length) {
+    if (attempt > 0) await sleep(1000 * attempt);
+    attempt++;
+
+    let res;
+    try {
+      res = await callGemini(models[i], history, system);
+    } catch (err) {
+      lastStatus = 504;
+      console.error('Gemini request error', models[i], err.message);
+      i++;
+      continue;
+    }
 
     if (res.ok) {
       const data = await res.json();
@@ -83,10 +98,18 @@ async function askGemini(history, context = '', voice = false, docs = '') {
 
     lastStatus = res.status;
     console.error('Gemini', res.status, models[i], await res.text());
-    if (!RETRY_STATUSES.includes(res.status)) break;
+
+    if (RETRY_STATUSES.includes(res.status)) {
+      i++;
+      continue;
+    }
+
+    const next = models.findIndex((m, j) => j > i && m !== models[i]);
+    if (next === -1) break;
+    i = next;
   }
 
-  const busy = lastStatus === 503 || lastStatus === 429;
+  const busy = [429, 503, 504].includes(lastStatus);
   throw httpError(
     busy ? 503 : 502,
     busy ? 'The assistant is busy right now. Please try again in a moment.' : 'AI request failed'
@@ -146,7 +169,6 @@ export const sendMessage = handle(async (req, res) => {
     [convId, historyLimit]
   );
 
-  // Look through the student's documents for this question
   const chunks = await searchChunks(req.userId, content).catch((err) => {
     console.error('Document search failed:', err.message);
     return [];
@@ -158,7 +180,7 @@ export const sendMessage = handle(async (req, res) => {
   const docs = chunks
     .map((c) => `[${order.get(c.documentId).n}] ${c.title}\n${c.content}`)
     .join('\n\n')
-    .slice(0, 24000);
+    .slice(0, docsLimit);
 
   const reply = await askGemini(rows.reverse(), context, voice, docs);
 
