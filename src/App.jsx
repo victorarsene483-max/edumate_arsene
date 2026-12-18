@@ -12,7 +12,7 @@ import Documents from "./documents.jsx";
 import AIAssistant from "./AIAssistant.jsx";
 import Login from "./Login.jsx";
 import CommandPalette from "./CommandPalette.jsx";
-import { apiFetch, getToken, clearToken } from "./api.js";
+import { apiFetch, getToken, setToken, clearToken } from "./api.js";
 import { getPageFromHash, navigateToPage } from "./router.js";
 import { Skeleton, NetworkBanner } from "./SharedUI.jsx";
 import "./App.css";
@@ -26,6 +26,37 @@ const NotesPage = lazy(() => import("./NotesPage.jsx"));
 const ResourcesPage = lazy(() => import("./ResourcesPage.jsx"));
 const GradesPage = lazy(() => import("./GradesPage.jsx"));
 const SettingsPage = lazy(() => import("./SettingsPage.jsx"));
+
+const GOOGLE_ERRORS = {
+  google_failed: "Google sign-in didn't work. Please try again.",
+  google_unverified:
+    "Your Google email isn't verified. Use another account or sign up with email.",
+  google_cancelled: "Google sign-in was cancelled.",
+};
+
+// Runs once at load, before the router or session check read the URL.
+// After Google sign-in the backend redirects to /#google_token=... or /#google_error=...
+function consumeGoogleResult() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const token = params.get("google_token");
+  const error = params.get("google_error");
+  if (!token && !error) return "";
+
+  // Clean the URL first so the token never stays in the address bar or history
+  window.history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.search
+  );
+
+  if (token) {
+    setToken(token);
+    return "";
+  }
+  return GOOGLE_ERRORS[error] || GOOGLE_ERRORS.google_failed;
+}
+
+const googleError = consumeGoogleResult();
 
 function App() {
   const [user, setUser] = useState(null);
@@ -71,7 +102,7 @@ function App() {
   }
 
   if (!user) {
-    return <Login onLogin={setUser} />;
+    return <Login onLogin={setUser} initialError={googleError} />;
   }
 
   function renderActivePage() {
@@ -84,7 +115,8 @@ function App() {
     if (page === "Notes") return <NotesPage />;
     if (page === "Resources") return <ResourcesPage />;
     if (page === "Grades") return <GradesPage />;
-    if (page === "Settings") return <SettingsPage user={user} onLogout={handleLogout} />;
+    if (page === "Settings")
+      return <SettingsPage user={user} onLogout={handleLogout} />;
 
     return (
       <>

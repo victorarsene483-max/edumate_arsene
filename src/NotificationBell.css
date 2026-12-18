@@ -1,80 +1,205 @@
-.topbar {
-  position: relative;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 26px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--pill), var(--card) 65%);
-}
-.topbar-greeting { margin: 0; font: 800 clamp(20px, 2.6vw, 26px) var(--font-display); letter-spacing: -0.02em; }
-.topbar-description { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
-.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.bell-wrap { position: relative; }
 
-.topbar-semester-wrapper { position: relative; }
-.topbar-semester-selector {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 14px;
+.bell-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.bell-btn:hover { border-color: var(--accent-border); color: var(--text); }
+
+.bell-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font: 700 11px/18px var(--font-body);
+  text-align: center;
+}
+
+.bell-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  width: min(360px, calc(100vw - 32px));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.bell-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font: 800 15px var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.bell-link {
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font: 600 13px var(--font-body);
+  cursor: pointer;
+}
+.bell-link:hover { text-decoration: underline; }
+
+.bell-empty { margin: 0; padding: 24px 16px; font-size: 14px; color: var(--text-2); }
+
+.bell-list { margin: 0; padding: 6px; list-style: none; max-height: 320px; overflow-y: auto; }
+
+.bell-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.bell-item:hover { background: var(--pill); }
+
+.bell-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.bell-item.unread .bell-dot { background: var(--accent-text); }
+
+.bell-text { flex: 1; min-width: 0; }
+.bell-title { font: 600 14px var(--font-body); }
+.bell-item:not(.unread) .bell-title { font-weight: 500; color: var(--text-2); }
+.bell-body {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bell-meta { margin-top: 4px; font-size: 12px; color: var(--text-2); opacity: 0.8; }
+
+.bell-remove {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.bell-remove:hover { background: var(--border); color: var(--text); }
+
+.bell-footer { padding: 10px; border-top: 1px solid var(--border); }
+
+.bell-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--pill);
   color: var(--text);
   font: 600 14px var(--font-body);
   cursor: pointer;
 }
-.topbar-semester-selector:hover { border-color: var(--accent-border); }
-.topbar-chevron { transition: transform 0.2s; color: var(--text-2); }
-.topbar-chevron.open { transform: rotate(180deg); }
+.bell-add:hover { border-color: var(--accent-border); }
+.bell-add svg { color: var(--accent-text); }
 
-.topbar-semester-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 50;
-  min-width: 100%;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
-}
-.topbar-semester-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.bell-paste { display: flex; flex-direction: column; gap: 10px; }
+.bell-paste textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--pill);
+  color: var(--text);
+  font: 400 14px var(--font-body);
+  resize: vertical;
+}
+.bell-paste textarea:focus { outline: none; border-color: var(--accent-border); }
+.bell-paste-error { font-size: 13px; color: #ef4444; }
+.bell-paste-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.bell-paste-submit {
+  min-height: 40px;
+  padding: 0 16px;
   border: 0;
   border-radius: 10px;
-  background: transparent;
-  color: var(--text);
-  font: 500 14px var(--font-body);
-  white-space: nowrap;
+  background: var(--accent-text);
+  color: var(--card);
+  font: 700 14px var(--font-body);
   cursor: pointer;
 }
-.topbar-semester-option:hover { background: var(--pill); }
-.topbar-semester-option svg { color: var(--accent-text); }
+.bell-paste-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* Tablets: leave room for the menu button that sits over the top bar */
 @media (max-width: 900px) {
-  .topbar { padding: 16px 16px 16px 68px; }
-  .topbar-description { display: none; }
+  .bell-panel { width: min(340px, calc(100vw - 32px)); }
 }
 
-/* Phones: normal padding, controls wrap onto a second line when needed */
+
 @media (max-width: 768px) {
-  .topbar { padding: 14px 16px; flex-wrap: wrap; row-gap: 10px; }
-  .topbar-greeting { font-size: 20px; }
-  .topbar-actions { margin-left: auto; }
-  .topbar-semester-selector { padding: 0 12px; }
+  .bell-wrap { position: static; }
+
+  .bell-panel {
+    top: calc(100% + 8px);
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  .bell-list { max-height: min(320px, 45dvh); }
+
+  .bell-paste textarea { font-size: 16px; }
+
+  
+  .bell-remove { width: 36px; height: 36px; }
+  .bell-link { padding: 8px 4px; }
+  .bell-paste-submit { min-height: 44px; }
+  .bell-item { padding: 12px 10px; }
+}
+
+@media (max-width: 380px) {
+  .bell-panel { left: 8px; right: 8px; }
+  .bell-panel-head { padding: 12px; }
+  .bell-footer { padding: 8px; }
+  .bell-paste-actions { flex-wrap: wrap; justify-content: space-between; }
+  .bell-paste-submit { flex: 1; }
+}
+
+@media (hover: none) {
+  .bell-btn:hover { border-color: var(--border); color: var(--text-2); }
+  .bell-item:hover { background: transparent; }
+  .bell-add:hover { border-color: var(--border); }
+  .bell-link:hover { text-decoration: none; }
 }
