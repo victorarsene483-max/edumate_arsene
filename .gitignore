@@ -35,3 +35,6 @@ uploads
 .env.*
 !.env.example
 !.env.production
+.env
+.env.*
+!.env.example
