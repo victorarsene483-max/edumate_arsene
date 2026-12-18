@@ -10,7 +10,7 @@ import studySessionRoutes from "./routes/studySessionRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 import documentRoutes from "./routes/documentRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
-
+import googleAuthRoutes from "./routes/googleAuthRoutes.js";
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
@@ -70,5 +70,6 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: "Server error" });
 });
+app.use("/api/auth/google", googleAuthRoutes);
 
 export default app;

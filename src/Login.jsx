@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { GraduationCap, Eye, EyeOff, Loader2 } from "lucide-react";
 import { apiFetch, setToken } from "./api.js";
-import "./Login.css";
+import GoogleButton, { AuthDivider } from "./GoogleButton.jsx";
+import "./Login.css"; // paste google-auth.css at the bottom of this file
 
-function LoginForm({ onLogin }) {
+function LoginForm({ onLogin, initialError = "" }) {
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(initialError);
   const [loading, setLoading] = useState(false);
 
   const isRegister = mode === "register";
@@ -18,6 +19,11 @@ function LoginForm({ onLogin }) {
     setMode(isRegister ? "login" : "register");
     setError("");
     setPassword("");
+  };
+
+  const handleGoogle = () => {
+    setLoading(true);
+    window.location.href = "http://localhost:3001/api/auth/google";
   };
 
   const handleSubmit = async (e) => {
@@ -42,11 +48,7 @@ function LoginForm({ onLogin }) {
       if (isRegister) {
         await apiFetch("/api/auth/register", {
           method: "POST",
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            password,
-          }),
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), password }),
         });
       }
 
@@ -78,9 +80,7 @@ function LoginForm({ onLogin }) {
           </div>
         </div>
 
-        <h1 className="login-title">
-          {isRegister ? "Create your account" : "Welcome back"}
-        </h1>
+        <h1 className="login-title">{isRegister ? "Create your account" : "Welcome back"}</h1>
         <p className="login-subtitle">
           {isRegister
             ? "Sign up to organize your units, deadlines, and study sessions."
@@ -154,13 +154,12 @@ function LoginForm({ onLogin }) {
           )}
         </button>
 
+        <AuthDivider />
+        <GoogleButton disabled={loading} onClick={handleGoogle} />
+
         <p className="login-switch">
           {isRegister ? "Already have an account?" : "New to EduMate?"}{" "}
-          <button
-            type="button"
-            className="login-switch-btn"
-            onClick={switchMode}
-          >
+          <button type="button" className="login-switch-btn" onClick={switchMode}>
             {isRegister ? "Log in" : "Create an account"}
           </button>
         </p>

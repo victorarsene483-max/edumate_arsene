@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { BookOpen, CalendarCheck, CheckCircle2, TrendingUp } from "lucide-react";
 import { useDashboard } from "./DashboardContext";
 import { getDaysUntil } from "./DashboardUtils.js";
+import AnimatedNumber from "./AnimatedNumber.jsx";
+import ProgressRing from "./ProgressRing.jsx";
 import "./OverviewStats.css";
 
 function OverviewStats() {
@@ -30,23 +32,27 @@ function OverviewStats() {
 
     return (
         <div className="OverviewStats">
-            <div className="stats-grid theme-purple">
+            <div className="stats-grid theme-purple" style={{ "--i": 0 }}>
                 <div className="stats-icon">
                     <BookOpen size={22} />
                 </div>
                 <div>
-                    <span>{totalUnits}</span>
+                    <span className="stats-value">
+                        <AnimatedNumber value={totalUnits} />
+                    </span>
                     <p>Total Units</p>
                     <small>Enrolled</small>
                 </div>
             </div>
 
-            <div className="stats-grid theme-red">
+            <div className="stats-grid theme-red" style={{ "--i": 1 }}>
                 <div className="stats-icon">
                     <CalendarCheck size={22} />
                 </div>
                 <div>
-                    <span>{stats.dueThisWeek}</span>
+                    <span className="stats-value">
+                        <AnimatedNumber value={stats.dueThisWeek} />
+                    </span>
                     <p>Assignments Due</p>
                     <small>
                         {stats.nextDue
@@ -58,23 +64,27 @@ function OverviewStats() {
                 </div>
             </div>
 
-            <div className="stats-grid theme-green">
+            <div className="stats-grid theme-green" style={{ "--i": 2 }}>
                 <div className="stats-icon">
                     <CheckCircle2 size={22} />
                 </div>
                 <div>
-                    <span>{stats.completedCount}</span>
+                    <span className="stats-value">
+                        <AnimatedNumber value={stats.completedCount} />
+                    </span>
                     <p>Completed</p>
                     <small>Assignments</small>
                 </div>
             </div>
 
-            <div className="stats-grid theme-orange">
-                <div className="stats-icon">
-                    <TrendingUp size={22} />
-                </div>
+            <div className="stats-grid theme-orange" style={{ "--i": 3 }}>
+                <ProgressRing value={stats.assignmentProgress} size={64}>
+                    <TrendingUp size={20} />
+                </ProgressRing>
                 <div>
-                    <span>{stats.assignmentProgress}%</span>
+                    <span className="stats-value">
+                        <AnimatedNumber value={stats.assignmentProgress} suffix="%" />
+                    </span>
                     <p>Overall Progress</p>
                     <small>Across units</small>
                 </div>

@@ -37,6 +37,7 @@ async function register(req, res) {
 
 async function login(req, res) {
   const { email, password } = req.body ?? {};
+  
   if ([email, password].some((v) => typeof v !== 'string' || !v.trim())) {
     return res.status(400).json({ error: 'email and password are required' });
   }
@@ -47,7 +48,10 @@ async function login(req, res) {
       `SELECT id, name, email, password_hash FROM users WHERE email = $1`,
       [cleanEmail]
     );
-    const user = rows[0];
+       const user = rows[0];
+    if (user && !user.password_hash) {
+      return res.status(401).json({ error: 'This account uses Google sign-in. Use "Continue with Google".' });
+    }
     const passwordMatches = user && (await bcrypt.compare(password, user.password_hash));
     if (!passwordMatches) {
       return res.status(401).json({ error: 'Invalid email or password' });
