@@ -8,14 +8,14 @@ import UpcomingDeadlines from "./UpcomingDeadlines.jsx";
 import StudyTime from "./Studytime.jsx";
 import TodaysSchedule from "./TodaysSchedule.jsx";
 import TasksDueSoon from "./TasksDueSoon.jsx";
-import Documents from "./documents.jsx";
+import Documents from "./Documents.jsx";
 import AIAssistant from "./AIAssistant.jsx";
 import Login from "./Login.jsx";
 import CommandPalette from "./CommandPalette.jsx";
 import { apiFetch, getToken, setToken, clearToken } from "./api.js";
 import { getPageFromHash, navigateToPage } from "./router.js";
 import { Skeleton, NetworkBanner } from "./SharedUI.jsx";
-import { useShareTarget } from "./useShareTarget"
+import { useShareTarget } from "./useShareTarget";
 import "./App.css";
 
 const UnitsPage = lazy(() => import("./UnitPage.jsx"));
@@ -27,7 +27,6 @@ const NotesPage = lazy(() => import("./NotesPage.jsx"));
 const ResourcesPage = lazy(() => import("./ResourcesPage.jsx"));
 const GradesPage = lazy(() => import("./GradesPage.jsx"));
 const SettingsPage = lazy(() => import("./SettingsPage.jsx"));
-const [share, clearShare] = useShareTarget(user);
 
 const GOOGLE_ERRORS = {
   google_failed: "Google sign-in didn't work. Please try again.",
@@ -64,6 +63,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [page, setPage] = useState(() => getPageFromHash());
   const [checkingSession, setCheckingSession] = useState(Boolean(getToken()));
+  const [share, clearShare] = useShareTarget(user); // after `user` exists, before any early return
 
   useEffect(() => {
     function onHashChange() {
@@ -106,12 +106,6 @@ function App() {
   if (!user) {
     return <Login onLogin={setUser} initialError={googleError} />;
   }
-  {share && (
-  <div className={`share-banner ${share.type}`} role="status">
-    <span>{share.message}</span>
-    <button onClick={clearShare} aria-label="Dismiss">×</button>
-  </div>
-)}
 
   function renderActivePage() {
     if (page === "Documents") return <Documents />;
@@ -146,7 +140,6 @@ function App() {
       </>
     );
   }
-  
 
   return (
     <DashboardProvider>
@@ -169,6 +162,13 @@ function App() {
         </main>
       </div>
       <CommandPalette onNavigate={handleNavigate} />
+
+      {share && (
+        <div className={`share-banner ${share.type}`} role="status">
+          <span>{share.message}</span>
+          <button onClick={clearShare} aria-label="Dismiss">×</button>
+        </div>
+      )}
     </DashboardProvider>
   );
 }
