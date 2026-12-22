@@ -15,6 +15,7 @@ import CommandPalette from "./CommandPalette.jsx";
 import { apiFetch, getToken, setToken, clearToken } from "./api.js";
 import { getPageFromHash, navigateToPage } from "./router.js";
 import { Skeleton, NetworkBanner } from "./SharedUI.jsx";
+import { useShareTarget } from "./useShareTarget"
 import "./App.css";
 
 const UnitsPage = lazy(() => import("./UnitPage.jsx"));
@@ -26,6 +27,7 @@ const NotesPage = lazy(() => import("./NotesPage.jsx"));
 const ResourcesPage = lazy(() => import("./ResourcesPage.jsx"));
 const GradesPage = lazy(() => import("./GradesPage.jsx"));
 const SettingsPage = lazy(() => import("./SettingsPage.jsx"));
+const [share, clearShare] = useShareTarget(user);
 
 const GOOGLE_ERRORS = {
   google_failed: "Google sign-in didn't work. Please try again.",
@@ -104,6 +106,12 @@ function App() {
   if (!user) {
     return <Login onLogin={setUser} initialError={googleError} />;
   }
+  {share && (
+  <div className={`share-banner ${share.type}`} role="status">
+    <span>{share.message}</span>
+    <button onClick={clearShare} aria-label="Dismiss">×</button>
+  </div>
+)}
 
   function renderActivePage() {
     if (page === "Documents") return <Documents />;
@@ -138,6 +146,7 @@ function App() {
       </>
     );
   }
+  
 
   return (
     <DashboardProvider>
