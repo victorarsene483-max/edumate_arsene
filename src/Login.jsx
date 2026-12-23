@@ -4,6 +4,9 @@ import { apiFetch, setToken } from "./api.js";
 import GoogleButton, { AuthDivider } from "./GoogleButton.jsx";
 import "./Login.css"; // paste google-auth.css at the bottom of this file
 
+// Live site: your Render address. Local dev: empty, so the Vite proxy forwards /api to localhost:3001
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 function LoginForm({ onLogin, initialError = "" }) {
   const [mode, setMode] = useState("login");
   const [name, setName] = useState("");
@@ -23,7 +26,7 @@ function LoginForm({ onLogin, initialError = "" }) {
 
   const handleGoogle = () => {
     setLoading(true);
-    window.location.href = "http://localhost:3001/api/auth/google";
+    window.location.href = `${API_URL}/api/auth/google`;
   };
 
   const handleSubmit = async (e) => {

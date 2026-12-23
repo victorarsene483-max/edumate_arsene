@@ -71,5 +71,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Server error" });
 });
 app.use("/api/auth/google", googleAuthRoutes);
+app.use(cors({ origin: new URL(process.env.CLIENT_ORIGIN).origin }));
 
 export default app;
