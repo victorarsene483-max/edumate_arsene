@@ -98,7 +98,10 @@ router.get('/callback', async (req, res) => {
         grant_type: 'authorization_code',
       }),
     });
-    if (!tokenRes.ok) return fail(res, 'google_failed');
+    if (!tokenRes.ok) {
+  console.error('Token exchange failed:', tokenRes.status, await tokenRes.text());
+  return fail(res, 'google_failed');
+}
     const { access_token } = await tokenRes.json();
 
     // Get the profile
