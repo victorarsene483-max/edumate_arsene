@@ -13,7 +13,7 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import googleAuthRoutes from "./routes/googleAuthRoutes.js";
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN }));
+app.use(cors({ origin: new URL(process.env.CLIENT_ORIGIN).origin }));
 app.use(express.json());
 
 app.get("/api/health", async (req, res) => {
