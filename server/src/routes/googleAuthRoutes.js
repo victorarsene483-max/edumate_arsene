@@ -24,7 +24,7 @@ function readCookie(req, name) {
   return found ? decodeURIComponent(found.slice(name.length + 1)) : null;
 }
 
-const fail = (res, code) => res.redirect(`${CLIENT_ORIGIN}/#google_error=${code}`);
+const fail = (res, code) => { console.error('Google fail:', code, 'cookie:', Boolean(readCookie(res.req, STATE_COOKIE)), 'error:', res.req.query.error); res.redirect(`${CLIENT_ORIGIN}/#google_error=${code}`); };
 
 // Finds the user by email (case-insensitive), or creates one with no password.
 // Links google_id to an existing email account. Refuses if that email is already linked to a different Google account.
